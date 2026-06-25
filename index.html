@@ -1,0 +1,1459 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Guía de Estudio — INU1101 EFT</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --primary: #4f46e5;
+  --primary-light: #818cf8;
+  --secondary: #7c3aed;
+  --accent: #06b6d4;
+  --danger: #ef4444;
+  --success: #10b981;
+  --warning: #f59e0b;
+  --bg: #f1f5f9;
+  --card: #ffffff;
+  --text: #1e293b;
+  --muted: #64748b;
+  --border: #e2e8f0;
+  --written-color: #4f46e5;
+  --oral-color: #0891b2;
+  --listening-bg: #ede9fe;
+  --reading-bg:   #dbeafe;
+  --writing-bg:   #ffe4e6;
+  --speaking-bg:  #d1fae5;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 50%, #06b6d4 100%);
+  min-height: 100vh;
+  padding: 30px 15px;
+  color: var(--text);
+}
+.container {
+  background: var(--card);
+  border-radius: 20px;
+  box-shadow: 0 25px 60px rgba(79,70,229,0.25);
+  max-width: 920px;
+  margin: 0 auto;
+  overflow: hidden;
+}
+/* ── HEADER ── */
+.header {
+  background: linear-gradient(135deg, #4f46e5, #7c3aed);
+  padding: 44px 40px 36px;
+  text-align: center;
+  color: white;
+}
+.header .eyebrow {
+  font-size: 0.72em; letter-spacing: 4px; text-transform: uppercase;
+  opacity: 0.75; margin-bottom: 14px;
+}
+.header h1 {
+  font-family: 'DM Serif Display', serif;
+  font-size: 2.3em; margin-bottom: 10px; line-height: 1.2;
+}
+.header .subtitle { opacity: 0.85; font-size: 1em; font-weight: 300; margin-bottom: 28px; }
+.weight-banner {
+  display: flex; gap: 0; border-radius: 14px; overflow: hidden;
+  max-width: 520px; margin: 0 auto; border: 1px solid rgba(255,255,255,0.25);
+}
+.weight-half { flex: 1; padding: 14px 18px; text-align: center; }
+.weight-half.written { background: rgba(255,255,255,0.18); }
+.weight-half.oral    { background: rgba(255,255,255,0.10); border-left: 1px solid rgba(255,255,255,0.2); }
+.weight-half .wh-label { font-size: 0.72em; letter-spacing: 2px; text-transform: uppercase; opacity: 0.75; margin-bottom: 4px; }
+.weight-half .wh-pct   { font-family: 'DM Serif Display', serif; font-size: 2em; line-height: 1; }
+.weight-half .wh-sub   { font-size: 0.75em; opacity: 0.7; margin-top: 3px; }
+.weight-note { font-size: 0.75em; opacity: 0.6; margin-top: 12px; }
+/* ── NAV BAR ── */
+.nav-bar { background: #f8fafc; border-bottom: 1px solid var(--border); }
+.nav-labels {
+  display: flex; align-items: stretch; border-bottom: 1px solid var(--border);
+  overflow-x: auto; scrollbar-width: none;
+}
+.nav-labels::-webkit-scrollbar { display: none; }
+.nav-label-cell {
+  padding: 5px 14px; font-size: 0.68em; font-weight: 700;
+  letter-spacing: 1px; text-transform: uppercase; white-space: nowrap;
+  color: var(--muted); display: flex; align-items: center;
+}
+.nav-label-cell.written { background: #f0f4ff; color: var(--written-color); border-right: 1px solid #c7d2fe; border-left: 1px solid #c7d2fe; }
+.nav-label-cell.oral    { background: #ecfeff; color: var(--oral-color); border-right: 1px solid #a5f3fc; border-left: 1px solid #a5f3fc; }
+.nav-label-spacer { flex: 1; }
+.nav-tabs { display: flex; overflow-x: auto; scrollbar-width: none; }
+.nav-tabs::-webkit-scrollbar { display: none; }
+.nav-btn {
+  flex-shrink: 0; padding: 10px 14px; font-family: 'DM Sans', sans-serif;
+  font-size: 0.8em; font-weight: 600; border: none; background: transparent;
+  cursor: pointer; color: var(--muted); border-bottom: 3px solid transparent;
+  transition: all 0.25s; white-space: nowrap;
+}
+.nav-btn:hover { color: var(--primary); background: #f1f5f9; }
+.nav-btn.active { color: var(--primary); border-bottom-color: var(--primary); background: white; }
+.nav-btn.group-written { background: #f0f4ff; color: #6366f1; }
+.nav-btn.group-written:hover { background: #e0e7ff; }
+.nav-btn.group-written.active { background: white; color: var(--primary); border-bottom-color: var(--primary); }
+.written-active .nav-btn.group-written:not(.active) { background: #e0e7ff; color: var(--primary); }
+.nav-btn.group-oral { background: #ecfeff; color: #0891b2; }
+.nav-btn.group-oral:hover { background: #cffafe; }
+.nav-btn.group-oral.active { background: white; color: #0891b2; border-bottom-color: #0891b2; }
+.oral-active .nav-btn.group-oral:not(.active) { background: #cffafe; color: #0891b2; }
+.nav-sep { width: 1px; background: var(--border); margin: 6px 0; flex-shrink: 0; }
+/* ── CONTENT ── */
+.content { padding: 36px 40px; }
+.tab-panel { display: none; }
+.tab-panel.active { display: block; }
+/* ── INTRO BOX ── */
+.intro-box {
+  background: linear-gradient(135deg, #f0f4ff, #faf5ff);
+  border: 1px solid #c4b5fd; border-left: 4px solid var(--primary);
+  border-radius: 12px; padding: 20px 24px; margin-bottom: 32px;
+  font-size: 0.92em; line-height: 1.75; color: #3730a3;
+}
+/* ── SECTION TITLE ── */
+.section-title { display: flex; align-items: center; gap: 14px; margin-bottom: 24px; }
+.section-icon {
+  width: 46px; height: 46px; border-radius: 12px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.4em; flex-shrink: 0;
+}
+.icon-listening { background: var(--listening-bg); }
+.icon-reading   { background: var(--reading-bg); }
+.icon-writing   { background: var(--writing-bg); }
+.icon-speaking  { background: var(--speaking-bg); }
+.icon-overview  { background: #e0f2fe; }
+.icon-calc      { background: #fce7f3; }
+.icon-checklist { background: #f0fdf4; }
+.section-title h2 { font-family: 'DM Serif Display', serif; font-size: 1.6em; color: var(--text); line-height: 1.2; }
+.section-title .pts-badge {
+  margin-left: auto; background: var(--bg); border: 1px solid var(--border);
+  border-radius: 20px; padding: 5px 14px; font-size: 0.82em;
+  font-weight: 700; color: var(--primary); white-space: nowrap;
+}
+/* ── ACCORDION ── */
+.accordion { margin-bottom: 12px; border-radius: 12px; overflow: hidden; border: 1px solid var(--border); }
+.accordion-header {
+  width: 100%; display: flex; align-items: center; gap: 12px;
+  padding: 15px 20px; background: #f8fafc; border: none;
+  cursor: pointer; text-align: left; font-family: 'DM Sans', sans-serif;
+  font-size: 0.93em; font-weight: 600; color: var(--text); transition: background 0.18s;
+}
+.accordion-header:hover { background: #f1f5f9; }
+.accordion-header.open { background: white; border-bottom: 1px solid var(--border); }
+.accordion-tag {
+  font-size: 0.7em; font-weight: 700; letter-spacing: 1px;
+  text-transform: uppercase; padding: 3px 9px; border-radius: 4px; flex-shrink: 0;
+}
+.tag-listening { background: var(--listening-bg); color: var(--secondary); }
+.tag-reading   { background: var(--reading-bg);   color: #1d4ed8; }
+.tag-writing   { background: var(--writing-bg);   color: #be123c; }
+.tag-speaking  { background: var(--speaking-bg);  color: #065f46; }
+.tag-tip       { background: #e0f2fe;              color: #0369a1; }
+.accordion-chevron { margin-left: auto; font-size: 0.85em; color: var(--muted); transition: transform 0.25s; flex-shrink: 0; }
+.accordion-header.open .accordion-chevron { transform: rotate(180deg); }
+.accordion-body { display: none; padding: 22px 24px; background: white; font-size: 0.92em; line-height: 1.75; color: var(--text); }
+.accordion-body.open { display: block; }
+/* ── CONTENT ELEMENTS ── */
+.acc-p { margin-bottom: 14px; }
+.acc-p:last-child { margin-bottom: 0; }
+.tip-box {
+  background: #eff6ff; border: 1px solid #bfdbfe;
+  border-left: 4px solid var(--accent); border-radius: 8px;
+  padding: 14px 18px; margin: 14px 0; font-size: 0.9em; color: #1e40af; line-height: 1.65;
+}
+.tip-box .tip-label { font-weight: 700; text-transform: uppercase; font-size: 0.7em; letter-spacing: 1px; margin-bottom: 6px; color: var(--accent); }
+.warning-box {
+  background: #fffbeb; border: 1px solid #fde68a;
+  border-left: 4px solid var(--warning); border-radius: 8px;
+  padding: 14px 18px; margin: 14px 0; font-size: 0.9em; color: #92400e; line-height: 1.65;
+}
+.warning-box .tip-label { color: var(--warning); font-weight: 700; text-transform: uppercase; font-size: 0.7em; letter-spacing: 1px; margin-bottom: 6px; }
+.example-box {
+  background: #f0fdf4; border: 1px solid #bbf7d0;
+  border-radius: 8px; padding: 14px 18px; margin: 14px 0; font-size: 0.9em; line-height: 1.7;
+}
+.example-box .ex-label { font-weight: 700; font-size: 0.7em; letter-spacing: 1px; text-transform: uppercase; color: var(--success); margin-bottom: 6px; }
+.ex-good { color: #15803d; font-weight: 600; }
+.ex-bad  { color: #b91c1c; }
+.ex-note { color: var(--muted); font-style: italic; }
+.critical-box {
+  background: #fef2f2; border: 1px solid #fca5a5;
+  border-left: 4px solid #ef4444; border-radius: 8px;
+  padding: 14px 18px; margin: 14px 0; font-size: 0.9em; color: #7f1d1d; line-height: 1.65;
+}
+.critical-box .tip-label { color: #ef4444; font-weight: 700; text-transform: uppercase; font-size: 0.7em; letter-spacing: 1px; margin-bottom: 6px; }
+.steps-list { counter-reset: step-counter; list-style: none; margin: 10px 0 14px; }
+.steps-list li { counter-increment: step-counter; display: flex; gap: 12px; margin-bottom: 10px; align-items: flex-start; font-size: 0.92em; }
+.steps-list li::before {
+  content: counter(step-counter); background: var(--primary); color: white;
+  font-size: 0.75em; font-weight: 700; width: 22px; height: 22px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center; flex-shrink: 0; margin-top: 2px;
+}
+.bullet-list { list-style: none; margin: 10px 0 14px; padding: 0; }
+.bullet-list li { display: flex; gap: 10px; margin-bottom: 8px; align-items: flex-start; line-height: 1.6; font-size: 0.92em; }
+.bullet-list li::before { content: '→'; color: var(--primary); font-weight: 700; flex-shrink: 0; margin-top: 1px; }
+/* ── TABLES ── */
+.grammar-table { width: 100%; border-collapse: collapse; font-size: 0.88em; margin: 14px 0; }
+.grammar-table th { background: #f1f5f9; padding: 9px 14px; text-align: left; font-weight: 700; color: var(--text); border-bottom: 2px solid var(--border); }
+.grammar-table td { padding: 9px 14px; border-bottom: 1px solid var(--border); vertical-align: top; line-height: 1.55; }
+.grammar-table tr:last-child td { border-bottom: none; }
+.grammar-table tr:hover td { background: #fafafa; }
+.grammar-table .form { font-family: 'DM Serif Display', serif; color: var(--secondary); }
+.grammar-table .use  { color: var(--muted); font-size: 0.9em; }
+.grammar-table .eg   { color: #1d4ed8; font-style: italic; }
+.rubric-table {
+  width: 100%; border-collapse: collapse; font-size: 0.83em; margin: 14px 0;
+  border-radius: 10px; overflow: hidden; border: 1px solid var(--border); table-layout: fixed;
+}
+.rubric-table th { background: linear-gradient(135deg, #f0fdf4, #dcfce7); padding: 10px 12px; text-align: center; font-weight: 700; color: #065f46; border-bottom: 1px solid #86efac; font-size: 0.83em; }
+.rubric-table th:first-child { text-align: left; width: 20%; }
+.rubric-table td { padding: 8px 10px; border-bottom: 1px solid var(--border); vertical-align: top; line-height: 1.45; }
+.rubric-table tr:last-child td { border-bottom: none; }
+.rubric-table td:first-child { font-weight: 700; color: var(--secondary); font-size: 0.84em; }
+.rubric-tl { background: #f0fdf4; } .rubric-l { background: #f7fdf9; }
+.rubric-pl { background: #fffbeb; } .rubric-il { background: #fff7ed; }
+.rubric-nl { background: #fef2f2; }
+/* ── EXAM SPLIT ── */
+.exam-split { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 22px 0; }
+.exam-half { border-radius: 14px; overflow: hidden; border: 1px solid var(--border); }
+.exam-half-header { padding: 14px 18px; display: flex; align-items: center; justify-content: space-between; }
+.exam-half-header.written { background: linear-gradient(135deg, #ede9fe, #ddd6fe); }
+.exam-half-header.oral    { background: linear-gradient(135deg, #cffafe, #a5f3fc); }
+.exam-half-header h3 { font-family: 'DM Serif Display', serif; font-size: 1.05em; color: var(--text); }
+.exam-half-header .big-pct { font-family: 'DM Serif Display', serif; font-size: 1.8em; color: var(--secondary); line-height: 1; }
+.exam-half-header.oral .big-pct { color: #0891b2; }
+.exam-half-body { padding: 14px 18px; }
+.exam-half-body ul { list-style: none; padding: 0; }
+.exam-half-body ul li { font-size: 0.87em; padding: 6px 0; border-bottom: 1px solid var(--border); color: var(--muted); display: flex; justify-content: space-between; }
+.exam-half-body ul li:last-child { border-bottom: none; }
+.exam-half-body ul li strong { color: var(--text); }
+.time-block { background: #f8fafc; border: 1px solid var(--border); border-radius: 12px; padding: 18px 22px; margin: 18px 0; }
+.time-block h4 { font-family: 'DM Serif Display', serif; font-size: 1.05em; color: var(--secondary); margin-bottom: 12px; }
+.time-row { display: flex; justify-content: space-between; align-items: center; padding: 7px 0; border-bottom: 1px solid var(--border); font-size: 0.9em; }
+.time-row:last-child { border-bottom: none; font-weight: 700; }
+.time-row .tr-time { color: var(--secondary); font-weight: 600; }
+.part-divider { border: none; border-top: 2px dashed var(--border); margin: 26px 0; }
+/* ── CALCULATOR ── */
+.calc-card {
+  background: linear-gradient(135deg, #fdf4ff, #fae8ff);
+  border: 1px solid #e879f9; border-radius: 16px; padding: 28px; margin: 22px 0;
+}
+.calc-card h3 { font-family: 'DM Serif Display', serif; font-size: 1.3em; color: #701a75; margin-bottom: 6px; }
+.calc-card .calc-sub { font-size: 0.85em; color: #9333ea; margin-bottom: 22px; }
+.calc-formula {
+  background: white; border: 1px solid #e9d5ff; border-radius: 10px;
+  padding: 12px 16px; font-size: 0.82em; color: var(--muted); margin-bottom: 18px; line-height: 1.6; font-family: monospace;
+}
+.calc-formula strong { color: var(--secondary); }
+.calc-inputs { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 14px; margin-bottom: 20px; }
+.calc-field label { display: block; font-size: 0.78em; font-weight: 700; letter-spacing: 0.5px; text-transform: uppercase; color: var(--muted); margin-bottom: 6px; }
+.calc-field .field-pct { font-size: 0.7em; font-weight: 400; color: var(--primary); text-transform: none; letter-spacing: 0; display: block; margin-top: 1px; }
+.calc-field input[type="number"] {
+  width: 100%; padding: 10px 12px; border: 2px solid #e9d5ff; border-radius: 8px;
+  font-family: 'DM Sans', sans-serif; font-size: 1em; font-weight: 600; color: var(--text);
+  background: white; transition: border-color 0.2s; -moz-appearance: textfield;
+}
+.calc-field input[type="number"]::-webkit-outer-spin-button,
+.calc-field input[type="number"]::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+.calc-field input[type="number"]:focus { outline: none; border-color: var(--secondary); }
+.calc-result { background: white; border-radius: 12px; padding: 20px 22px; display: flex; align-items: center; gap: 20px; flex-wrap: wrap; }
+.calc-result-num { font-family: 'DM Serif Display', serif; font-size: 3.2em; line-height: 1; color: var(--primary); min-width: 90px; transition: color 0.3s; }
+.calc-result-info { flex: 1; min-width: 160px; }
+.calc-result-label { font-size: 0.82em; color: var(--muted); margin-bottom: 4px; }
+.calc-result-msg { font-weight: 700; font-size: 0.95em; color: var(--text); }
+.calc-breakdown { width: 100%; display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--border); }
+.calc-bd-item { background: #f8fafc; border-radius: 8px; padding: 10px 12px; text-align: center; font-size: 0.82em; }
+.calc-bd-item .bd-label { color: var(--muted); margin-bottom: 3px; }
+.calc-bd-item .bd-val { font-weight: 700; color: var(--text); font-size: 1.05em; }
+.calc-bd-item .bd-contribution { font-size: 0.8em; color: var(--primary); margin-top: 2px; }
+/* ── SPEAKING IMAGES GRID ── */
+.img-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin: 14px 0; }
+.img-card { border: 1px solid var(--border); border-radius: 12px; overflow: hidden; }
+.img-card-header { padding: 8px 14px; font-size: 0.75em; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; background: var(--speaking-bg); color: #065f46; }
+.img-card-body { padding: 14px; font-size: 0.88em; line-height: 1.65; color: var(--text); }
+.img-card-body .eg { color: #1d4ed8; font-style: italic; margin-top: 6px; }
+/* ── PROFILE BOX ── */
+.profile-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 14px 0; }
+.profile-card { border-radius: 12px; overflow: hidden; border: 1px solid var(--border); }
+.profile-header { padding: 10px 14px; background: linear-gradient(135deg, #f0fdf4, #dcfce7); border-bottom: 1px solid #bbf7d0; }
+.profile-header span { font-size: 0.7em; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; color: #065f46; }
+.profile-body { padding: 12px 14px; font-size: 0.84em; line-height: 1.7; }
+.profile-body .section-a { color: var(--text); margin-bottom: 8px; }
+.profile-body .section-b { color: var(--muted); padding-top: 8px; border-top: 1px dashed var(--border); }
+/* ── CHECKLIST ── */
+.checklist-section { margin-bottom: 26px; }
+.checklist-section h3 { font-family: 'DM Serif Display', serif; font-size: 1.1em; color: var(--text); margin-bottom: 12px; padding-bottom: 8px; border-bottom: 2px dashed var(--border); }
+.check-item {
+  display: flex; align-items: flex-start; gap: 12px; padding: 11px 14px;
+  border-radius: 10px; margin-bottom: 7px; background: #fafafa;
+  border: 1px solid var(--border); cursor: pointer; transition: all 0.18s; user-select: none;
+}
+.check-item:hover { background: #f1f5f9; }
+.check-item.checked { background: #f0fdf4; border-color: #6ee7b7; }
+.check-item input[type="checkbox"] { width: 17px; height: 17px; accent-color: var(--success); flex-shrink: 0; margin-top: 2px; cursor: pointer; }
+.check-item .ci-text { font-size: 0.9em; line-height: 1.5; color: var(--text); flex: 1; }
+.check-item.checked .ci-text { color: var(--muted); text-decoration: line-through; }
+.check-item .ci-badge { margin-left: auto; font-size: 0.7em; font-weight: 700; letter-spacing: 0.5px; padding: 3px 8px; border-radius: 4px; white-space: nowrap; flex-shrink: 0; }
+.badge-l { background: var(--listening-bg); color: var(--secondary); }
+.badge-r { background: var(--reading-bg);   color: #1d4ed8; }
+.badge-w { background: var(--writing-bg);   color: #be123c; }
+.badge-s { background: var(--speaking-bg);  color: #065f46; }
+.progress-bar-wrap { background: var(--bg); border-radius: 12px; padding: 14px 18px; margin-bottom: 22px; display: flex; align-items: center; gap: 14px; }
+.progress-bar-track { flex: 1; height: 10px; background: var(--border); border-radius: 10px; overflow: hidden; }
+.progress-bar-fill { height: 100%; background: linear-gradient(90deg, var(--primary), var(--accent)); border-radius: 10px; transition: width 0.4s ease; width: 0%; }
+.progress-label { font-size: 0.83em; font-weight: 600; color: var(--muted); white-space: nowrap; }
+/* ── PRÁCTICA TAB ── */
+.key-data-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(200px,1fr)); gap:10px; margin:6px 0 14px; }
+.key-data-item { display:flex; align-items:flex-start; gap:10px; background:var(--bg); border:1px solid var(--border); border-radius:10px; padding:11px 14px; }
+.kd-icon { font-size:1.25em; flex-shrink:0; margin-top:1px; }
+.kd-text { font-size:0.82em; line-height:1.5; }
+.kd-text strong { color:var(--secondary); display:block; margin-bottom:2px; }
+.kd-num { font-weight:700; color:var(--primary); }
+.step-card { border-radius:14px; overflow:hidden; margin-bottom:20px; border:1px solid var(--border); }
+.step-hd { padding:14px 20px; display:flex; align-items:center; gap:14px; }
+.step-hd.s1 { background:linear-gradient(135deg,#e0f2fe,#bae6fd); }
+.step-hd.s2 { background:linear-gradient(135deg,#ede9fe,#ddd6fe); }
+.step-hd.s3 { background:linear-gradient(135deg,#f0fdf4,#dcfce7); }
+.step-hd.s4 { background:linear-gradient(135deg,#fef9c3,#fef3c7); }
+.step-num { width:34px; height:34px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-family:'DM Serif Display',serif; font-size:1.05em; color:white; flex-shrink:0; }
+.s1 .step-num { background:#0891b2; } .s2 .step-num { background:var(--secondary); }
+.s3 .step-num { background:var(--success); } .s4 .step-num { background:var(--warning); }
+.step-title { font-family:'DM Serif Display',serif; font-size:1.05em; color:var(--text); }
+.step-sub { font-size:0.76em; color:var(--muted); margin-top:2px; }
+.step-body { padding:20px 22px; background:white; }
+.plan-table { width:100%; border-collapse:collapse; font-size:0.87em; margin:6px 0 0; }
+.plan-table th { background:#f1f5f9; padding:9px 12px; text-align:left; font-weight:700; font-size:0.78em; letter-spacing:0.5px; text-transform:uppercase; border-bottom:2px solid var(--border); }
+.plan-table td { padding:11px 12px; border-top:1px solid var(--border); vertical-align:top; line-height:1.5; font-size:0.87em; }
+.blk-label { font-family:'DM Serif Display',serif; font-size:0.95em; font-weight:700; }
+.pres-row { background:#eff6ff; } .pres-row .blk-label { color:#1d4ed8; }
+.tense-pill { display:inline-block; padding:3px 10px; border-radius:20px; font-size:0.72em; font-weight:700; }
+.pres-pill { background:#bfdbfe; color:#1d4ed8; }
+.starters-group { margin-bottom:16px; }
+.starters-group:last-child { margin-bottom:0; }
+.starters-lbl { font-size:0.72em; font-weight:700; letter-spacing:1px; text-transform:uppercase; padding:5px 12px; border-radius:6px 6px 0 0; display:inline-block; }
+.starters-lbl.pres { background:#eff6ff; color:#1d4ed8; border:1px solid #93c5fd; border-bottom:none; }
+.starters-box { border-radius:0 10px 10px 10px; padding:14px 16px; }
+.starters-box.pres { background:#eff6ff; border:1px solid #93c5fd; }
+.starter-item { font-size:0.87em; line-height:1.65; margin-bottom:6px; padding-left:14px; position:relative; }
+.starter-item:last-child { margin-bottom:0; }
+.starter-item::before { content:'→'; position:absolute; left:0; font-weight:700; }
+.pres .starter-item::before { color:#1d4ed8; }
+.wcount-bar { display:flex; justify-content:space-between; align-items:center; margin-bottom:8px; font-size:0.8em; color:var(--muted); }
+#wCount { font-weight:700; color:var(--primary); transition:color 0.3s; }
+#wCount.wok { color:var(--success); } #wCount.wwarn { color:var(--warning); }
+#practiceArea { width:100%; min-height:200px; border:2px solid var(--border); border-radius:12px; padding:14px; font-family:'DM Sans',sans-serif; font-size:0.93em; line-height:1.75; color:var(--text); resize:vertical; transition:border-color 0.2s; }
+#practiceArea:focus { outline:none; border-color:var(--primary); }
+#practiceArea.wok { border-color:var(--success); } #practiceArea.wwarn { border-color:var(--warning); }
+.eval-btn { width:100%; margin-top:14px; padding:13px; background:linear-gradient(135deg,var(--primary),var(--secondary)); color:white; border:none; border-radius:10px; font-family:'DM Sans',sans-serif; font-size:0.95em; font-weight:700; cursor:pointer; letter-spacing:0.5px; transition:all 0.2s; }
+.eval-btn:hover { transform:translateY(-1px); box-shadow:0 6px 20px rgba(79,70,229,0.3); }
+.pcheck-item { display:flex; align-items:flex-start; gap:10px; padding:10px 12px; border-radius:9px; background:#fafafa; border:1px solid var(--border); cursor:pointer; transition:all 0.18s; user-select:none; font-size:0.85em; line-height:1.5; margin-bottom:8px; }
+.pcheck-item:hover { background:#f1f5f9; }
+.pcheck-item.pchecked { background:#f0fdf4; border-color:#6ee7b7; }
+.pcheck-item input[type="checkbox"] { width:16px; height:16px; accent-color:var(--success); flex-shrink:0; margin-top:2px; }
+.pcheck-item .pci-text { color:var(--text); }
+.pcheck-item.pchecked .pci-text { color:var(--muted); text-decoration:line-through; }
+.pcheck-grid { display:grid; grid-template-columns:1fr 1fr; gap:8px; }
+.vocab-warn { background:#fef9c3; border:1px solid #fde68a; border-left:4px solid var(--warning); border-radius:8px; padding:11px 14px; margin-top:12px; font-size:0.83em; line-height:1.65; color:#78350f; }
+/* ── RESPONSIVE ── */
+@media (max-width: 680px) {
+  .content { padding: 22px 18px; }
+  .header { padding: 28px 20px 22px; }
+  .header h1 { font-size: 1.7em; }
+  .exam-split { grid-template-columns: 1fr; }
+  .calc-inputs { grid-template-columns: 1fr; }
+  .calc-breakdown { grid-template-columns: 1fr; }
+  .nav-btn { font-size: 0.72em; padding: 9px 6px; }
+  .weight-banner { max-width: 100%; }
+  .rubric-table { font-size: 0.72em; }
+  .img-grid { grid-template-columns: 1fr; }
+  .profile-grid { grid-template-columns: 1fr; }
+  .pcheck-grid { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+<div class="container">
+
+<!-- ══ HEADER ══ -->
+<div class="header">
+  <div class="eyebrow">DuocUC · INU1101 · Inglés Básico I · Nivel A1</div>
+  <h1>Guía de Estudio<br>Examen Final Transversal</h1>
+  <p class="subtitle">Prepara todas las habilidades del EFT: examen escrito y oral</p>
+  <div class="weight-banner">
+    <div class="weight-half written">
+      <div class="wh-label">Examen Escrito</div>
+      <div class="wh-pct">30%</div>
+      <div class="wh-sub">de tu nota final</div>
+    </div>
+    <div class="weight-half oral">
+      <div class="wh-label">Examen Oral</div>
+      <div class="wh-pct">10%</div>
+      <div class="wh-sub">de tu nota final</div>
+    </div>
+  </div>
+  <div class="weight-note">El EFT completo vale 40% · Tu promedio semestral vale 60%</div>
+</div>
+
+<!-- ══ NAV BAR ══ -->
+<div class="nav-bar">
+  <div class="nav-labels">
+    <div class="nav-label-spacer"></div>
+    <div class="nav-label-cell written">📝 Escrito · 30% nota final</div>
+    <div class="nav-label-cell oral">🎤 Oral · 10% nota final</div>
+    <div class="nav-label-spacer"></div>
+  </div>
+  <div class="nav-tabs" id="navTabs">
+    <button class="nav-btn active"        onclick="showTab('overview',  this)">📋 Panorama</button>
+    <button class="nav-btn"               onclick="showTab('calc',      this)">🧮 Calculadora</button>
+    <div class="nav-sep"></div>
+    <button class="nav-btn group-written" onclick="showTab('listening', this)">🎧 Listening</button>
+    <button class="nav-btn group-written" onclick="showTab('reading',   this)">📖 Reading</button>
+    <button class="nav-btn group-written" onclick="showTab('writing',   this)">✍️ Writing</button>
+    <button class="nav-btn group-written" onclick="showTab('practica',  this)">🖊️ Práctica</button>
+    <div class="nav-sep"></div>
+    <button class="nav-btn group-oral"    onclick="showTab('speaking',  this)">🎤 Speaking</button>
+    <div class="nav-sep"></div>
+    <button class="nav-btn"               onclick="showTab('checklist', this)">☑️ Checklist</button>
+  </div>
+</div>
+
+<div class="content">
+
+<!-- ══════════════════════════════════════════
+     TAB: PANORAMA
+══════════════════════════════════════════ -->
+<div id="tab-overview" class="tab-panel active">
+  <div class="section-title">
+    <div class="section-icon icon-overview">📋</div>
+    <h2>Panorama general del examen</h2>
+  </div>
+  <div class="intro-box">
+    Esta guía te ayuda a <strong>prepararte</strong> para el EFT desarrollando las habilidades que evalúa cada sección. Usa los tabs para explorar estrategias, la rúbrica oficial y el tab de Práctica para practicar Writing con retroalimentación de IA.
+  </div>
+
+  <div class="exam-split">
+    <div class="exam-half">
+      <div class="exam-half-header written">
+        <h3>📝 Examen Escrito</h3>
+        <span class="big-pct">30%</span>
+      </div>
+      <div class="exam-half-body">
+        <ul>
+          <li><span>🎧 Listening — Part A</span><strong>6 pts</strong></li>
+          <li><span>🎧 Listening — Part B</span><strong>6 pts</strong></li>
+          <li><span>📖 Reading — Part A</span><strong>4 pts</strong></li>
+          <li><span>📖 Reading — Part B</span><strong>8 pts</strong></li>
+          <li><span>✍️ Writing</span><strong>12 pts</strong></li>
+          <li><span><strong>Total escrito</strong></span><strong>36 pts</strong></li>
+        </ul>
+      </div>
+    </div>
+    <div class="exam-half">
+      <div class="exam-half-header oral">
+        <h3>🎤 Examen Oral</h3>
+        <span class="big-pct" style="color:#0891b2;">10%</span>
+      </div>
+      <div class="exam-half-body">
+        <ul>
+          <li><span>Sección 1 — Tarea individual</span><strong>—</strong></li>
+          <li><span>Sección 2 — Interacción en pareja</span><strong>—</strong></li>
+          <li><span>Coherencia y Fluidez</span><strong>4 pts</strong></li>
+          <li><span>Vocabulario</span><strong>3 pts</strong></li>
+          <li><span>Gramática</span><strong>3 pts</strong></li>
+          <li><span>Pronunciación</span><strong>2 pts</strong></li>
+          <li><span><strong>Total oral</strong></span><strong>12 pts</strong></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="time-block">
+    <h4>⏱ Tiempo sugerido — Examen Escrito (60 minutos)</h4>
+    <div class="time-row"><span>🎧 Listening — escuchar y responder</span><span class="tr-time">~20 min</span></div>
+    <div class="time-row"><span>📖 Reading — leer y responder preguntas</span><span class="tr-time">~20 min</span></div>
+    <div class="time-row"><span>✍️ Writing — planificar, escribir y revisar</span><span class="tr-time">~20 min</span></div>
+    <div class="time-row"><span>Total</span><span class="tr-time">60 min</span></div>
+  </div>
+
+  <div class="tip-box">
+    <div class="tip-label">💡 Estrategia general</div>
+    Lee <strong>todas las preguntas antes</strong> de escuchar el audio o leer el texto. En Listening, anticipa qué información buscar. En Reading, ubica las respuestas más rápido. En Writing, reserva 3 minutos al final para revisar gramática y contar palabras.
+  </div>
+
+  <div class="critical-box">
+    <div class="tip-label">🔴 Advertencias importantes</div>
+    🔴 <strong>Listening:</strong> los audios se reproducen <strong>dos veces solamente</strong> — lee las preguntas antes de escuchar.<br>
+    🔴 <strong>Listening Part B:</strong> las respuestas <strong>falsas</strong> requieren corrección escrita — no basta con marcar F.<br>
+    🔴 <strong>Writing:</strong> escribe <strong>al menos 40 palabras</strong> con ideas originales — no copies el texto del examen.<br>
+    🔴 <strong>Marcado:</strong> usa lápiz de pasta y escribe con letra clara. Evita doble marca en alternativas — puede anular la respuesta.
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════
+     TAB: CALCULADORA
+══════════════════════════════════════════ -->
+<div id="tab-calc" class="tab-panel">
+  <div class="section-title">
+    <div class="section-icon icon-calc">🧮</div>
+    <h2>Calculadora de nota final</h2>
+  </div>
+  <div class="calc-card">
+    <h3>Fórmula EFT — INU1101</h3>
+    <p class="calc-sub">Ingresa tus notas para calcular tu nota final estimada</p>
+    <div class="calc-formula">
+      <strong>Nota final</strong> = (Promedio × 0,6) + (Escrito × 0,3) + (Oral × 0,1)
+    </div>
+    <div class="calc-inputs">
+      <div class="calc-field">
+        <label>Promedio semestral<span class="field-pct">Peso: 60%</span></label>
+        <input type="number" id="calcPromedio" min="1" max="7" step="0.1" value="5.0" oninput="calcNota()">
+      </div>
+      <div class="calc-field">
+        <label>Nota examen escrito<span class="field-pct">Peso: 30%</span></label>
+        <input type="number" id="calcEscrito" min="1" max="7" step="0.1" value="5.0" oninput="calcNota()">
+      </div>
+      <div class="calc-field">
+        <label>Nota examen oral<span class="field-pct">Peso: 10%</span></label>
+        <input type="number" id="calcOral" min="1" max="7" step="0.1" value="5.0" oninput="calcNota()">
+      </div>
+    </div>
+    <div class="calc-result">
+      <div class="calc-result-num" id="calcResultNum">5,0</div>
+      <div class="calc-result-info">
+        <div class="calc-result-label">Nota final estimada</div>
+        <div class="calc-result-msg" id="calcResultMsg"></div>
+      </div>
+      <div class="calc-breakdown">
+        <div class="calc-bd-item">
+          <div class="bd-label">Promedio (<span id="bdProm">5,0</span>)</div>
+          <div class="bd-contribution" id="bdPromC"></div>
+        </div>
+        <div class="calc-bd-item">
+          <div class="bd-label">Escrito (<span id="bdEsc">5,0</span>)</div>
+          <div class="bd-contribution" id="bdEscC"></div>
+        </div>
+        <div class="calc-bd-item">
+          <div class="bd-label">Oral (<span id="bdOral">5,0</span>)</div>
+          <div class="bd-contribution" id="bdOralC"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="warning-box">
+    <div class="tip-label">⚠️ Calculadora orientativa</div>
+    Esta calculadora usa la fórmula oficial del curso. La nota del examen escrito se calcula sobre 36 puntos en escala chilena (60% = nota 4,0). Consulta a tu profesor si tienes dudas sobre tu situación específica.
+  </div>
+  <div class="tip-box">
+    <div class="tip-label">💡 ¿Cuánto necesito en el examen?</div>
+    Si tienes promedio <strong>5,0</strong> y quieres aprobar con <strong>4,0</strong> final, necesitas al menos un <strong>2,0</strong> en el escrito y un <strong>2,0</strong> en el oral. Pero si apuntas a un <strong>5,0</strong> final, necesitas aproximadamente un <strong>5,0</strong> en el escrito. Usa la calculadora para simular distintos escenarios.
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════
+     TAB: LISTENING
+══════════════════════════════════════════ -->
+<div id="tab-listening" class="tab-panel">
+  <div class="section-title">
+    <div class="section-icon icon-listening">🎧</div>
+    <h2>Listening</h2>
+    <span class="pts-badge">12 pts · 2 partes</span>
+  </div>
+
+  <div class="accordion">
+    <button class="accordion-header open" onclick="toggleAcc(this)">
+      <span class="accordion-tag tag-listening">Part A</span>
+      3 conversaciones · Selección múltiple · 6 preguntas (1 pt c/u)
+      <span class="accordion-chevron">▼</span>
+    </button>
+    <div class="accordion-body open">
+      <p class="acc-p"><strong>¿Qué evalúa?</strong> Tu capacidad para identificar información específica en conversaciones breves: nombres, spelling, nacionalidades, países, precios y actividades cotidianas.</p>
+      <div class="tip-box">
+        <div class="tip-label">💡 Estrategia</div>
+        <ol class="steps-list">
+          <li>Lee las 2 preguntas de cada conversación <strong>antes</strong> de escuchar.</li>
+          <li>Subraya la palabra clave de cada pregunta (¿qué busco exactamente?).</li>
+          <li>En la primera escucha, marca tu mejor opción. En la segunda, confirma o corrige.</li>
+          <li>Si no estás seguro/a, descarta las opciones claramente incorrectas y elige entre las que quedan.</li>
+        </ol>
+      </div>
+      <div class="warning-box">
+        <div class="tip-label">⚠️ Cuidado con los distractores</div>
+        Las opciones incorrectas suenan <strong>muy parecidas</strong> a la respuesta correcta. En preguntas de spelling, un solo error de letra cambia la respuesta. En preguntas de precio, los números similares ($5,00 vs $5,50) son distractores frecuentes. Escucha con mucha atención.
+      </div>
+      <table class="grammar-table">
+        <thead><tr><th>Tipo de pregunta</th><th>Qué buscar</th><th>Ejemplo</th></tr></thead>
+        <tbody>
+          <tr><td>Spelling de nombre</td><td class="use">Las letras exactas, en orden</td><td class="eg">B-R-U-N-O → Bruno</td></tr>
+          <tr><td>Nacionalidad / país</td><td class="use">El país que menciona, no el que visita</td><td class="eg">"I'm Brazilian" → Brazil</td></tr>
+          <tr><td>Precio de un objeto</td><td class="use">El artículo específico que preguntan</td><td class="eg">"The green keychain is $5"</td></tr>
+          <tr><td>Total gastado</td><td class="use">Suma de los ítems comprados</td><td class="eg">$8 + $5 = $13</td></tr>
+          <tr><td>Actividad / rutina</td><td class="use">Cuándo y qué hace exactamente</td><td class="eg">"on Sundays when the weather is nice"</td></tr>
+          <tr><td>Ocupación</td><td class="use">El trabajo que menciona (no el lugar)</td><td class="eg">"I'm a journalist"</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="accordion">
+    <button class="accordion-header" onclick="toggleAcc(this)">
+      <span class="accordion-tag tag-listening">Part B</span>
+      1 conversación telefónica · Verdadero / Falso · 4 ítems (1,5 pts c/u)
+      <span class="accordion-chevron">▼</span>
+    </button>
+    <div class="accordion-body">
+      <p class="acc-p"><strong>¿Qué evalúa?</strong> Tu comprensión de detalles específicos en una llamada telefónica: nombres, números, información de productos y datos de contacto.</p>
+      <div class="critical-box">
+        <div class="tip-label">🔴 Regla clave</div>
+        Si marcas <strong>F (falso)</strong>, <strong>debes escribir la información correcta</strong>. Sin la corrección escrita, no obtienes el puntaje completo aunque hayas identificado bien que era falso.
+      </div>
+      <div class="tip-box">
+        <div class="tip-label">💡 Estrategia</div>
+        <ol class="steps-list">
+          <li>Lee las 4 afirmaciones antes de escuchar. Identifica el dato específico que evalúa cada una.</li>
+          <li>Escucha activamente buscando ese dato puntual (nombre, número, tipo de producto, lugar de trabajo).</li>
+          <li>Para cada ítem: marca T o F. Si es F, escribe de inmediato la información correcta que escuchaste.</li>
+          <li>En la segunda escucha, verifica tus correcciones y completa lo que te faltó.</li>
+        </ol>
+      </div>
+      <div class="example-box">
+        <div class="ex-label">✅ Ejemplo de respuesta correcta</div>
+        <p><em>Afirmación:</em> "The woman works at a gift shop."</p>
+        <p class="ex-bad">❌ Solo marcar F → puntaje incompleto</p>
+        <p class="ex-good">✅ F → <em>The woman works at a Japanese Book and Study Store.</em></p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════
+     TAB: READING
+══════════════════════════════════════════ -->
+<div id="tab-reading" class="tab-panel">
+  <div class="section-title">
+    <div class="section-icon icon-reading">📖</div>
+    <h2>Reading</h2>
+    <span class="pts-badge">12 pts · 2 partes</span>
+  </div>
+
+  <div class="accordion">
+    <button class="accordion-header open" onclick="toggleAcc(this)">
+      <span class="accordion-tag tag-reading">Part A</span>
+      Completar texto con word bank · 4 de 8 palabras (1 pt c/u)
+      <span class="accordion-chevron">▼</span>
+    </button>
+    <div class="accordion-body open">
+      <p class="acc-p"><strong>¿Qué evalúa?</strong> Tu comprensión del texto y tu conocimiento del vocabulario de ocupaciones y verbos en presente simple.</p>
+      <div class="tip-box">
+        <div class="tip-label">💡 Estrategia</div>
+        <ol class="steps-list">
+          <li>Lee el texto completo primero, sin completar nada — entiende de qué habla.</li>
+          <li>Identifica la función gramatical de cada espacio en blanco: ¿va un sustantivo, un verbo, un auxiliar?</li>
+          <li>Descarta las 4 palabras del banco que <strong>no</strong> vas a usar — así reduces opciones.</li>
+          <li>Completa los espacios más fáciles primero. Lee el texto completo al final para verificar que tiene sentido.</li>
+        </ol>
+      </div>
+      <table class="grammar-table">
+        <thead><tr><th>Espacio en blanco</th><th>¿Qué tipo de palabra va?</th><th>Cómo identificarlo</th></tr></thead>
+        <tbody>
+          <tr><td>Después de "I'm a ___"</td><td class="use">Sustantivo (ocupación)</td><td class="eg">receptionist, journalist, salesperson</td></tr>
+          <tr><td>Antes de "English at work"</td><td class="use">Verbo en presente simple</td><td class="eg">speak, teach, make</td></tr>
+          <tr><td>Después de "I ___ my job"</td><td class="use">Verbo de opinión</td><td class="eg">like, love (positivo o negativo)</td></tr>
+          <tr><td>Negación con auxiliar</td><td class="use">Auxiliar negativo + verbo</td><td class="eg">don't (+ verbo base)</td></tr>
+        </tbody>
+      </table>
+      <div class="warning-box">
+        <div class="tip-label">⚠️ Atención</div>
+        Usas solo <strong>4 de las 8 palabras</strong>. Las otras 4 son distractores. No fuerces una palabra que no encaja gramaticalmente — si suena raro, prueba otra opción.
+      </div>
+    </div>
+  </div>
+
+  <div class="accordion">
+    <button class="accordion-header" onclick="toggleAcc(this)">
+      <span class="accordion-tag tag-reading">Part B</span>
+      Texto de rutina diaria · 4 preguntas abiertas (2 pts c/u)
+      <span class="accordion-chevron">▼</span>
+    </button>
+    <div class="accordion-body">
+      <p class="acc-p"><strong>¿Qué evalúa?</strong> Tu comprensión de un texto sobre la rutina diaria de una persona: actividades de la mañana, alimentación, trabajo y tiempo libre.</p>
+      <div class="tip-box">
+        <div class="tip-label">💡 Estrategia</div>
+        <ol class="steps-list">
+          <li>Lee las 4 preguntas <strong>antes</strong> de leer el texto.</li>
+          <li>Lee el texto y subraya o marca las respuestas mientras lees.</li>
+          <li>Responde en oraciones completas y claras — evita respuestas de una sola palabra.</li>
+          <li>Verifica que tu respuesta responde exactamente lo que pregunta (número de ideas requeridas).</li>
+        </ol>
+      </div>
+      <table class="grammar-table">
+        <thead><tr><th>Tipo de pregunta</th><th>Qué incluir en la respuesta</th><th>Ejemplo</th></tr></thead>
+        <tbody>
+          <tr><td>"Name three things she does..."</td><td class="use">Tres actividades separadas (con verbo)</td><td class="eg">She wakes up, takes a shower and has breakfast.</td></tr>
+          <tr><td>"What does she eat/drink? Name 2."</td><td class="use">Dos alimentos o bebidas específicos del texto</td><td class="eg">She drinks coffee and eats bread with eggs.</td></tr>
+          <tr><td>"What does she do after work/class? Provide 2 ideas."</td><td class="use">Dos actividades que menciona el texto</td><td class="eg">She goes to the gym and takes her dog for a walk.</td></tr>
+          <tr><td>"What does she do at work?"</td><td class="use">Su función/responsabilidad en el trabajo</td><td class="eg">She helps people buy clothes.</td></tr>
+        </tbody>
+      </table>
+      <div class="example-box">
+        <div class="ex-label">✅ Respuesta completa vs. incompleta</div>
+        <p><em>Pregunta:</em> "What does Sandy do after work? Provide 2 ideas."</p>
+        <p class="ex-bad">❌ "Gym and walk." → incompleto, sin oraciones</p>
+        <p class="ex-good">✅ "She sometimes goes to the gym or goes for a run. She always takes Thalia for a walk in the park."</p>
+      </div>
+      <div class="warning-box">
+        <div class="tip-label">⚠️ No inventes información</div>
+        Las respuestas deben provenir del texto. Si inventas datos que no aparecen, la respuesta se considera incorrecta aunque gramaticalmente sea perfecta.
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════
+     TAB: WRITING
+══════════════════════════════════════════ -->
+<div id="tab-writing" class="tab-panel">
+  <div class="section-title">
+    <div class="section-icon icon-writing">✍️</div>
+    <h2>Writing</h2>
+    <span class="pts-badge">12 pts · mín. 40 palabras</span>
+  </div>
+
+  <div class="intro-box">
+    El Writing evalúa tu capacidad de expresarte en inglés de forma escrita sobre <strong>rutinas diarias</strong>. Debes responder preguntas con oraciones completas, vocabulario del curso y al menos 40 palabras en total.
+  </div>
+
+  <div class="accordion">
+    <button class="accordion-header open" onclick="toggleAcc(this)">
+      <span class="accordion-tag tag-writing">Rúbrica oficial</span>
+      4 criterios · 12 puntos en total
+      <span class="accordion-chevron">▼</span>
+    </button>
+    <div class="accordion-body open">
+      <table class="rubric-table">
+        <thead>
+          <tr>
+            <th>Criterio</th>
+            <th>Totalmente Logrado</th>
+            <th>Logrado</th>
+            <th>Parcialmente Logrado</th>
+            <th>Insuf. Logrado</th>
+            <th>No Logrado</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Coherencia y Extensión<br><span style="font-weight:400;color:var(--muted);font-size:0.85em;">4 pts</span></td>
+            <td class="rubric-tl"><strong>4 pts</strong><br>≥40 palabras, ≥5 ideas completas y coherentes con el estímulo.</td>
+            <td class="rubric-l"><strong>3,2 pts</strong><br>30–39 palabras, ≥4 ideas completas y coherentes.</td>
+            <td class="rubric-pl"><strong>2,4 pts</strong><br>20–29 palabras, ≥3 ideas completas y coherentes.</td>
+            <td class="rubric-il"><strong>1,2 pts</strong><br>10–19 palabras, 2 ideas coherentes.</td>
+            <td class="rubric-nl"><strong>0 pts</strong><br>Sin respuesta o menos de 10 palabras.</td>
+          </tr>
+          <tr>
+            <td>Vocabulario<br><span style="font-weight:400;color:var(--muted);font-size:0.85em;">3 pts</span></td>
+            <td class="rubric-tl"><strong>3 pts</strong><br>≥8 palabras del vocabulario estudiado, usadas correctamente.</td>
+            <td class="rubric-l"><strong>2,4 pts</strong><br>6–7 palabras del vocabulario estudiado.</td>
+            <td class="rubric-pl"><strong>1,8 pts</strong><br>≥5 palabras del vocabulario.</td>
+            <td class="rubric-il"><strong>0,9 pts</strong><br>3–4 palabras del vocabulario.</td>
+            <td class="rubric-nl"><strong>0 pts</strong><br>Menos de 3 palabras o uso incorrecto.</td>
+          </tr>
+          <tr>
+            <td>Gramática<br><span style="font-weight:400;color:var(--muted);font-size:0.85em;">3 pts</span></td>
+            <td class="rubric-tl"><strong>3 pts</strong><br>Oraciones correctas en todos los casos, sin errores.</td>
+            <td class="rubric-l"><strong>2,4 pts</strong><br>Mayoría correcta, 2–3 errores sin afectar comprensión.</td>
+            <td class="rubric-pl"><strong>1,8 pts</strong><br>4–5 errores que dificultan parcialmente.</td>
+            <td class="rubric-il"><strong>0,9 pts</strong><br>6 errores que limitan la claridad.</td>
+            <td class="rubric-nl"><strong>0 pts</strong><br>≥7 errores que impiden la comprensión.</td>
+          </tr>
+          <tr>
+            <td>Ortografía<br><span style="font-weight:400;color:var(--muted);font-size:0.85em;">2 pts</span></td>
+            <td class="rubric-tl"><strong>2 pts</strong><br>1–2 errores de ortografía sin afectar el mensaje.</td>
+            <td class="rubric-l"><strong>1,6 pts</strong><br>3–4 errores sin afectar el mensaje en general.</td>
+            <td class="rubric-pl"><strong>1,2 pts</strong><br>5–6 errores que afectan parcialmente.</td>
+            <td class="rubric-il"><strong>0,6 pts</strong><br>7–9 errores que afectan la idea principal.</td>
+            <td class="rubric-nl"><strong>0 pts</strong><br>Más de 10 errores.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="accordion">
+    <button class="accordion-header" onclick="toggleAcc(this)">
+      <span class="accordion-tag tag-writing">Estrategias</span>
+      Cómo escribir bien en A1
+      <span class="accordion-chevron">▼</span>
+    </button>
+    <div class="accordion-body">
+      <p class="acc-p"><strong>Estructura recomendada:</strong> responde cada pregunta con 1–2 oraciones completas. No copies el texto del examen — usa tus propias palabras e ideas.</p>
+      <table class="grammar-table">
+        <thead><tr><th>Criterio</th><th>Qué hacer</th><th>Qué evitar</th></tr></thead>
+        <tbody>
+          <tr>
+            <td><strong>Extensión</strong></td>
+            <td class="use">Cuenta tus palabras antes de terminar. Responde las 3 preguntas con al menos 1–2 oraciones cada una.</td>
+            <td class="eg" style="color:#b91c1c;">Respuestas de 1 sola palabra. Copiar frases del examen.</td>
+          </tr>
+          <tr>
+            <td><strong>Vocabulario</strong></td>
+            <td class="use">Incluye palabras de rutinas, actividades, comidas, ocupaciones y lugares estudiados en clases.</td>
+            <td class="eg" style="color:#b91c1c;">Usar solo palabras básicas como "go", "do", "have" sin variación.</td>
+          </tr>
+          <tr>
+            <td><strong>Gramática</strong></td>
+            <td class="use">Usa presente simple correctamente: I + verbo base / He/She + verbo+s. Recuerda la tercera persona.</td>
+            <td class="eg" style="color:#b91c1c;">Mezclar español e inglés. Omitir el sujeto. Olvidar la -s en he/she.</td>
+          </tr>
+          <tr>
+            <td><strong>Ortografía</strong></td>
+            <td class="use">Revisa el spelling de palabras clave: always, usually, sometimes, breakfast, weekend.</td>
+            <td class="eg" style="color:#b91c1c;">Escribir de prisa sin revisar. Confundir: their/there, do/does.</td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="example-box">
+        <div class="ex-label">✅ Ejemplo de buena respuesta</div>
+        <p><em>Pregunta: "Do you like mornings? Why (not)?"</em></p>
+        <p class="ex-good">I don't like mornings because I always wake up tired. I usually get up at 7:00 a.m. and have a quick breakfast. I drink coffee and eat toast. In the mornings, I feel sleepy, but I always go to class.</p>
+        <p class="ex-note">(~40 palabras, vocabulario variado, presente simple correcto)</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════
+     TAB: PRÁCTICA
+══════════════════════════════════════════ -->
+<div id="tab-practica" class="tab-panel">
+  <div class="section-title">
+    <div class="section-icon icon-writing">🖊️</div>
+    <h2>Práctica de Writing</h2>
+    <span class="pts-badge">Corrección con IA</span>
+  </div>
+
+  <div class="intro-box">
+    Practica la tarea de Writing con un estímulo diferente al del examen real. Cuando termines, usa el botón <strong>"Copiar prompt para Gemini"</strong> para recibir retroalimentación inmediata basada en la rúbrica oficial del curso.
+  </div>
+
+  <!-- TAREA -->
+  <div class="accordion">
+    <button class="accordion-header open" onclick="toggleAcc(this)">
+      <span class="accordion-tag tag-writing">Tarea</span>
+      Lee la instrucción
+      <span class="accordion-chevron">▼</span>
+    </button>
+    <div class="accordion-body open">
+      <p class="acc-p"><strong>Escribe sobre tu compañero/a de clases.</strong> Responde las preguntas a continuación. Escribe al menos 40 palabras en total.</p>
+      <ul class="bullet-list">
+        <li><strong>a)</strong> What is your classmate's name? How old is he/she? Where does he/she live?</li>
+        <li><strong>b)</strong> What does he/she usually do in the mornings? (Simple present + adverbs of frequency: always, usually, sometimes, never)</li>
+        <li><strong>c)</strong> What does he/she do after classes? (Simple present)</li>
+      </ul>
+      <div class="tip-box">
+        <div class="tip-label">💡 Gramática clave para esta práctica</div>
+        Usarás la <strong>tercera persona del singular</strong>: <em>He/She + verbo + s</em><br>
+        → He <strong>lives</strong> in Santiago. / She <strong>goes</strong> to the gym. / He <strong>doesn't</strong> like mornings.<br>
+        <br>
+        Adverbios de frecuencia: <em>He <strong>always</strong> wakes up early. / She <strong>usually</strong> has breakfast at home.</em>
+      </div>
+    </div>
+  </div>
+
+  <!-- PASO 1 -->
+  <div class="step-card">
+    <div class="step-hd s1">
+      <div class="step-num">1</div>
+      <div><div class="step-title">Reúne los datos clave de tu compañero/a</div><div class="step-sub">Antes de escribir, piensa en estas categorías</div></div>
+    </div>
+    <div class="step-body">
+      <div class="key-data-grid">
+        <div class="key-data-item"><span class="kd-icon">🏷️</span><div class="kd-text"><strong>Nombre completo</strong><span class="kd-num">→ His/Her name is ___</span></div></div>
+        <div class="key-data-item"><span class="kd-icon">🎂</span><div class="kd-text"><strong>Edad</strong><span class="kd-num">→ He/She is ___ years old</span></div></div>
+        <div class="key-data-item"><span class="kd-icon">📍</span><div class="kd-text"><strong>Lugar donde vive</strong><span class="kd-num">→ He/She lives in ___</span></div></div>
+        <div class="key-data-item"><span class="kd-icon">🌅</span><div class="kd-text"><strong>Rutina de la mañana</strong><span class="kd-num">→ He/She usually/always ___</span></div></div>
+        <div class="key-data-item"><span class="kd-icon">📚</span><div class="kd-text"><strong>Actividades después de clases</strong><span class="kd-num">→ After classes, he/she ___</span></div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PASO 2 -->
+  <div class="step-card">
+    <div class="step-hd s2">
+      <div class="step-num">2</div>
+      <div><div class="step-title">Planifica tu respuesta</div><div class="step-sub">Organiza qué vas a escribir en cada pregunta</div></div>
+    </div>
+    <div class="step-body">
+      <table class="plan-table">
+        <thead><tr><th style="width:20%">Pregunta</th><th style="width:50%">¿Qué incluyo?</th><th style="width:30%">Tiempo verbal</th></tr></thead>
+        <tbody>
+          <tr class="pres-row">
+            <td><span class="blk-label">a) Información personal</span></td>
+            <td>Nombre, edad, lugar donde vive. Son datos simples — 2–3 oraciones.</td>
+            <td><span class="tense-pill pres-pill">Simple Present</span><br><br><em style="font-size:0.82em;color:#1d4ed8;">He/She is / lives / has</em></td>
+          </tr>
+          <tr class="pres-row">
+            <td><span class="blk-label">b) Rutina de la mañana</span></td>
+            <td>2–3 actividades matutinas con adverbio de frecuencia. ¿Se despierta temprano? ¿Desayuna? ¿Va al gimnasio?</td>
+            <td><span class="tense-pill pres-pill">Simple Present</span><br><br><em style="font-size:0.82em;color:#1d4ed8;">always / usually / sometimes + He/She + verbo+s</em></td>
+          </tr>
+          <tr class="pres-row">
+            <td><span class="blk-label">c) Después de clases</span></td>
+            <td>1–2 actividades que hace después de clases. ¿Trabaja? ¿Va al gym? ¿Estudia? ¿Sale con amigos?</td>
+            <td><span class="tense-pill pres-pill">Simple Present</span><br><br><em style="font-size:0.82em;color:#1d4ed8;">After classes, he/she ___s</em></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- PASO 3 -->
+  <div class="step-card">
+    <div class="step-hd s3">
+      <div class="step-num">3</div>
+      <div><div class="step-title">Usa estos inicios de oración</div><div class="step-sub">Adáptalos a tu compañero/a real — no los copies tal cual</div></div>
+    </div>
+    <div class="step-body">
+      <div class="starters-group">
+        <div class="starters-lbl pres">🔵 Pregunta a) — Información personal</div>
+        <div class="starters-box pres">
+          <div class="starter-item">His/Her name is <em>___</em>. He/She is <em>___</em> years old.</div>
+          <div class="starter-item">He/She lives in <em>___</em>, a city in Chile.</div>
+          <div class="starter-item">He/She is a student at DuocUC and he/she studies <em>___</em>.</div>
+        </div>
+      </div>
+      <div class="starters-group">
+        <div class="starters-lbl pres">🔵 Pregunta b) — Rutina de la mañana</div>
+        <div class="starters-box pres">
+          <div class="starter-item">He/She <strong>always</strong> wakes up at <em>___</em> a.m.</div>
+          <div class="starter-item">He/She <strong>usually</strong> has breakfast at home. He/She eats <em>___</em> and drinks <em>___</em>.</div>
+          <div class="starter-item">He/She <strong>sometimes</strong> goes to the gym in the morning.</div>
+          <div class="starter-item">He/She <strong>never</strong> eats breakfast because he/she wakes up late.</div>
+        </div>
+      </div>
+      <div class="starters-group">
+        <div class="starters-lbl pres">🔵 Pregunta c) — Después de clases</div>
+        <div class="starters-box pres">
+          <div class="starter-item">After classes, he/she <strong>goes</strong> to <em>___</em>.</div>
+          <div class="starter-item">He/She <strong>works</strong> at a <em>___</em> in the afternoons.</div>
+          <div class="starter-item">He/She <strong>studies</strong> at home and <strong>watches</strong> TV at night.</div>
+          <div class="starter-item">He/She <strong>doesn't</strong> do much — he/she just rests and <strong>plays</strong> video games.</div>
+        </div>
+      </div>
+      <div class="vocab-warn">
+        <strong>⚠️ Vocabulario:</strong> la rúbrica pide al menos 8 palabras del vocabulario estudiado en clases. Incluye palabras de rutinas, actividades, comidas y ocupaciones que hayas estudiado. ¡Evita repetir siempre las mismas palabras!
+      </div>
+    </div>
+  </div>
+
+  <!-- WRITING AREA -->
+  <div class="part-divider"></div>
+  <div class="wcount-bar">
+    <span>Palabras: <strong id="wCount">0 palabras</strong></span>
+    <span style="color:var(--muted)">Mínimo: <strong>40 palabras</strong></span>
+  </div>
+  <textarea id="practiceArea" placeholder="Empieza a escribir sobre tu compañero/a aquí. Recuerda: tercera persona (He/She), presente simple, adverbios de frecuencia..." oninput="practiceWordCount()"></textarea>
+
+  <button class="eval-btn" id="evalBtn" onclick="copiarParaGemini()" disabled style="opacity:0.45;cursor:not-allowed;">📋 Copiar prompt para Gemini</button>
+
+  <!-- GEMINI MODAL -->
+  <div id="geminiModal" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.55);z-index:9999;align-items:center;justify-content:center;padding:20px;">
+    <div style="background:white;border-radius:18px;padding:32px;max-width:440px;width:100%;box-shadow:0 24px 60px rgba(0,0,0,0.25);text-align:center;">
+      <div style="font-size:2.5em;margin-bottom:12px;">✅</div>
+      <div style="font-family:'DM Serif Display',serif;font-size:1.35em;color:#1e293b;margin-bottom:10px;">¡Tu texto fue copiado!</div>
+      <p style="font-size:0.88em;color:#64748b;line-height:1.65;margin-bottom:18px;">
+        Abre Gemini y pega el prompt completo. Gemini evaluará tu Writing según la rúbrica oficial del curso y te dará retroalimentación detallada.
+      </p>
+      <div style="background:#f1f5f9;border-radius:10px;padding:12px 16px;margin-bottom:20px;font-size:0.85em;color:#475569;">
+        Pega con <kbd style="background:#e2e8f0;border:1px solid #cbd5e1;border-radius:5px;padding:3px 8px;font-family:monospace;font-weight:700;">Ctrl+V</kbd>
+        &nbsp;/&nbsp;
+        <kbd style="background:#e2e8f0;border:1px solid #cbd5e1;border-radius:5px;padding:3px 8px;font-family:monospace;font-weight:700;">Cmd+V</kbd>
+        en Gemini
+      </div>
+      <div style="display:flex;gap:10px;justify-content:center;">
+        <button onclick="cerrarModal()" style="padding:10px 20px;border:1px solid #e2e8f0;border-radius:9px;background:white;color:#64748b;font-family:'DM Sans',sans-serif;font-size:0.88em;cursor:pointer;">Cancelar</button>
+        <button onclick="irAGemini()" style="padding:10px 22px;border:none;border-radius:9px;background:linear-gradient(135deg,#4f46e5,#7c3aed);color:white;font-family:'DM Sans',sans-serif;font-size:0.88em;font-weight:700;cursor:pointer;">Ir a Gemini →</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- PASO 4 -->
+  <div class="step-card" style="margin-top:20px;">
+    <div class="step-hd s4">
+      <div class="step-num">4</div>
+      <div><div class="step-title">Revisa antes de enviar al profesor</div><div class="step-sub">Marca cada ítem cuando estés seguro/a</div></div>
+    </div>
+    <div class="step-body">
+      <div class="pcheck-grid">
+        <label class="pcheck-item" onclick="ptoggleCheck(this)"><input type="checkbox"><span class="pci-text">✅ Usé <strong>tercera persona</strong> correctamente: He/She + verbo+s.</span></label>
+        <label class="pcheck-item" onclick="ptoggleCheck(this)"><input type="checkbox"><span class="pci-text">✅ Incluí al menos un <strong>adverbio de frecuencia</strong> (always, usually, sometimes, never).</span></label>
+        <label class="pcheck-item" onclick="ptoggleCheck(this)"><input type="checkbox"><span class="pci-text">✅ Respondí las <strong>3 preguntas</strong> (a, b, c) con oraciones completas.</span></label>
+        <label class="pcheck-item" onclick="ptoggleCheck(this)"><input type="checkbox"><span class="pci-text">✅ Usé al menos <strong>8 palabras del vocabulario</strong> del curso.</span></label>
+        <label class="pcheck-item" onclick="ptoggleCheck(this)"><input type="checkbox"><span class="pci-text">✅ Conté las palabras — mi texto tiene <strong>al menos 40</strong>.</span></label>
+        <label class="pcheck-item" onclick="ptoggleCheck(this)"><input type="checkbox"><span class="pci-text">✅ Mis ideas son <strong>originales</strong> — no copié los sentence starters tal cual.</span></label>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════
+     TAB: SPEAKING
+══════════════════════════════════════════ -->
+<div id="tab-speaking" class="tab-panel">
+  <div class="section-title">
+    <div class="section-icon icon-speaking">🎤</div>
+    <h2>Speaking</h2>
+    <span class="pts-badge">12 pts · 2 secciones</span>
+  </div>
+
+  <div class="intro-box">
+    El examen oral tiene <strong>2 secciones</strong>. En la Sección 1 describes imágenes individualmente. En la Sección 2 interactúas con un/a compañero/a usando un perfil de persona. Ambas secciones se evalúan con la misma rúbrica de 12 puntos.
+  </div>
+
+  <div class="accordion">
+    <button class="accordion-header open" onclick="toggleAcc(this)">
+      <span class="accordion-tag tag-speaking">Sección 1</span>
+      Tarea individual — Describir imágenes
+      <span class="accordion-chevron">▼</span>
+    </button>
+    <div class="accordion-body open">
+      <p class="acc-p">Describes <strong>4 imágenes</strong> usando la categoría indicada para cada una. Cada imagen tiene una etiqueta que indica qué tipo de información debes dar.</p>
+      <div class="img-grid">
+        <div class="img-card">
+          <div class="img-card-header">1. Adjective</div>
+          <div class="img-card-body">
+            Describe el objeto o animal con <strong>un adjetivo</strong>.
+            <div class="eg">→ "That's an <strong>ugly</strong> dog." / "It's a <strong>beautiful</strong> house."</div>
+          </div>
+        </div>
+        <div class="img-card">
+          <div class="img-card-header">2. Price</div>
+          <div class="img-card-body">
+            Di el precio que aparece en la imagen.
+            <div class="eg">→ "The umbrella is <strong>$15,99</strong>." / "It costs <strong>ten dollars</strong>."</div>
+          </div>
+        </div>
+        <div class="img-card">
+          <div class="img-card-header">1. Singular / Plural</div>
+          <div class="img-card-body">
+            Decide si hay uno o varios objetos y usa el verbo correcto.
+            <div class="eg">→ "<strong>They are</strong> pens." / "<strong>It is</strong> a pen." / "<strong>It's</strong> a key."</div>
+          </div>
+        </div>
+        <div class="img-card">
+          <div class="img-card-header">1. Color</div>
+          <div class="img-card-body">
+            Nombra el color del objeto.
+            <div class="eg">→ "It's a <strong>black</strong> car." / "The mug is <strong>green</strong>."</div>
+          </div>
+        </div>
+      </div>
+      <div class="tip-box">
+        <div class="tip-label">💡 Estrategia</div>
+        <ul class="bullet-list">
+          <li>Siempre empieza con <strong>"It is a..."</strong> o <strong>"They are..."</strong> — no digas solo la palabra suelta.</li>
+          <li>Para plurales: comprueba bien si hay 1 o más de 1 objeto en la imagen antes de hablar.</li>
+          <li>Si no recuerdas la palabra exacta, descríbela: <em>"It's a thing for carrying water"</em>.</li>
+          <li>Para precios: di los números claramente. Practica leyendo en voz alta: $15,99 = "fifteen ninety-nine".</li>
+        </ul>
+      </div>
+      <div class="warning-box">
+        <div class="tip-label">⚠️ Error frecuente</div>
+        <strong>Singular/Plural:</strong> recuerda que con plurales el verbo cambia — <em>"It <strong>is</strong> a pen"</em> (singular) vs. <em>"They <strong>are</strong> pens"</em> (plural). Este es uno de los errores más comunes en el examen oral.
+      </div>
+    </div>
+  </div>
+
+  <div class="accordion">
+    <button class="accordion-header" onclick="toggleAcc(this)">
+      <span class="accordion-tag tag-speaking">Sección 2</span>
+      Interacción en pareja — Preguntas y respuestas sobre un perfil
+      <span class="accordion-chevron">▼</span>
+    </button>
+    <div class="accordion-body">
+      <p class="acc-p">Cada estudiante ve un <strong>perfil de persona</strong> con dos bloques de información. Debes:</p>
+      <ul class="bullet-list">
+        <li>Hacer <strong>2 preguntas</strong> a tu compañero/a — una por cada bloque del perfil.</li>
+        <li>Responder <strong>2 preguntas</strong> que te hace tu compañero/a, usando la información del perfil.</li>
+      </ul>
+      <div class="example-box">
+        <div class="ex-label">✅ Ejemplo de perfil y cómo usarlo</div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:10px 0;font-size:0.87em;">
+          <div style="background:#f0fdf4;border:1px solid #bbf7d0;border-radius:8px;padding:12px;">
+            <strong style="color:#065f46;display:block;margin-bottom:6px;">Bloque 1</strong>
+            Name: Jorge Perez · Age: 35<br>Occupation: Chef · Nationality: Chilean<br>Hobbies: Video games
+          </div>
+          <div style="background:#eff6ff;border:1px solid #bfdbfe;border-radius:8px;padding:12px;">
+            <strong style="color:#1d4ed8;display:block;margin-bottom:6px;">Bloque 2</strong>
+            Marital status: Single<br>E-mail: jorgepchef@gmail.com<br>Phone number: 98 804 76 73
+          </div>
+        </div>
+        <p><strong>Estudiante A pregunta (1 por bloque):</strong></p>
+        <p class="ex-good">Q1 (Bloque 1): "What is the man's occupation?" / "How old is he?"</p>
+        <p class="ex-good">Q2 (Bloque 2): "Is he married?" / "What is his phone number?"</p>
+        <p style="margin-top:10px;"><strong>Estudiante B responde:</strong></p>
+        <p class="ex-good">A1: "He is a chef." / "He is 35 years old."</p>
+        <p class="ex-good">A2: "No, he isn't. He is single." / "His phone number is 98 804 76 73."</p>
+      </div>
+      <div class="tip-box">
+        <div class="tip-label">💡 Preguntas útiles para practicar</div>
+        <table class="grammar-table">
+          <thead><tr><th>Información del perfil</th><th>Pregunta posible</th></tr></thead>
+          <tbody>
+            <tr><td>Name</td><td class="eg">What is his/her name? / What's his/her full name?</td></tr>
+            <tr><td>Age</td><td class="eg">How old is he/she?</td></tr>
+            <tr><td>Occupation</td><td class="eg">What does he/she do? / What is his/her job?</td></tr>
+            <tr><td>Nationality</td><td class="eg">Where is he/she from? / What is his/her nationality?</td></tr>
+            <tr><td>Marital status</td><td class="eg">Is he/she married? / What is his/her marital status?</td></tr>
+            <tr><td>Hobbies</td><td class="eg">What are his/her hobbies?</td></tr>
+            <tr><td>Phone number</td><td class="eg">What is his/her phone number?</td></tr>
+            <tr><td>E-mail</td><td class="eg">What is his/her e-mail address?</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <div class="accordion">
+    <button class="accordion-header" onclick="toggleAcc(this)">
+      <span class="accordion-tag tag-speaking">Rúbrica oral</span>
+      4 criterios · 12 puntos
+      <span class="accordion-chevron">▼</span>
+    </button>
+    <div class="accordion-body">
+      <table class="rubric-table">
+        <thead>
+          <tr>
+            <th>Criterio</th>
+            <th>Totalmente Logrado</th>
+            <th>Logrado</th>
+            <th>Parcialmente Logrado</th>
+            <th>Insuf. Logrado</th>
+            <th>No Logrado</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Coherencia y Fluidez<br><span style="font-weight:400;color:var(--muted);font-size:0.85em;">4 pts</span></td>
+            <td class="rubric-tl"><strong>4 pts</strong><br>Todas las tareas coherentes, fluidez adecuada. Máx. 3 interrupciones menores.</td>
+            <td class="rubric-l"><strong>3,2 pts</strong><br>Todas las tareas, fluidez mayoritariamente adecuada. Máx. 4 interrupciones.</td>
+            <td class="rubric-pl"><strong>2,4 pts</strong><br>Todas las tareas con un caso de incoherencia. Máx. 5 interrupciones.</td>
+            <td class="rubric-il"><strong>1,2 pts</strong><br>Tareas incompletas. 6–7 interrupciones significativas.</td>
+            <td class="rubric-nl"><strong>0 pts</strong><br>Ideas incoherentes, 8+ interrupciones o sin respuesta.</td>
+          </tr>
+          <tr>
+            <td>Vocabulario<br><span style="font-weight:400;color:var(--muted);font-size:0.85em;">3 pts</span></td>
+            <td class="rubric-tl"><strong>3 pts</strong><br>≥6 palabras del vocabulario aprendido usadas correctamente.</td>
+            <td class="rubric-l"><strong>2,4 pts</strong><br>≥5 palabras correctas.</td>
+            <td class="rubric-pl"><strong>1,8 pts</strong><br>≥4 palabras correctas.</td>
+            <td class="rubric-il"><strong>0,9 pts</strong><br>≥3 palabras correctas.</td>
+            <td class="rubric-nl"><strong>0 pts</strong><br>≤2 palabras o uso incorrecto.</td>
+          </tr>
+          <tr>
+            <td>Gramática<br><span style="font-weight:400;color:var(--muted);font-size:0.85em;">3 pts</span></td>
+            <td class="rubric-tl"><strong>3 pts</strong><br>Oraciones correctas, máx. 1 error sin afectar comprensión.</td>
+            <td class="rubric-l"><strong>2,4 pts</strong><br>Mayoría correcta, 2–3 errores sin afectar comprensión global.</td>
+            <td class="rubric-pl"><strong>1,8 pts</strong><br>4–5 errores que dificultan parcialmente.</td>
+            <td class="rubric-il"><strong>0,9 pts</strong><br>6–7 errores que dificultan significativamente.</td>
+            <td class="rubric-nl"><strong>0 pts</strong><br>≥8 errores o sin respuesta.</td>
+          </tr>
+          <tr>
+            <td>Pronunciación<br><span style="font-weight:400;color:var(--muted);font-size:0.85em;">2 pts</span></td>
+            <td class="rubric-tl"><strong>2 pts</strong><br>Máx. 2 errores de pronunciación sin interferir en la comprensión.</td>
+            <td class="rubric-l"><strong>1,6 pts</strong><br>3–4 errores, mensaje comprensible.</td>
+            <td class="rubric-pl"><strong>1,2 pts</strong><br>5–6 errores que afectan parcialmente la claridad.</td>
+            <td class="rubric-il"><strong>0,6 pts</strong><br>7–8 errores que dificultan la comprensión.</td>
+            <td class="rubric-nl"><strong>0 pts</strong><br>Más de 9 errores o articulación incomprensible.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════
+     TAB: CHECKLIST
+══════════════════════════════════════════ -->
+<div id="tab-checklist" class="tab-panel">
+  <div class="section-title">
+    <div class="section-icon icon-checklist">☑️</div>
+    <h2>Checklist de preparación</h2>
+  </div>
+  <div class="progress-bar-wrap">
+    <div class="progress-bar-track"><div class="progress-bar-fill" id="progressFill"></div></div>
+    <div class="progress-label" id="progressLabel">0 / 18 completado</div>
+  </div>
+
+  <div class="checklist-section">
+    <h3>🎧 Listening — antes del examen</h3>
+    <label class="check-item" onclick="toggleCheck(this)"><input type="checkbox"><span class="ci-text">Practico identificar información específica en audio: números, nombres, precios, actividades.</span><span class="ci-badge badge-l">Listening</span></label>
+    <label class="check-item" onclick="toggleCheck(this)"><input type="checkbox"><span class="ci-text">Sé deletrear nombres en inglés con el alfabeto (A=EI, E=I, I=AI, R=AR…).</span><span class="ci-badge badge-l">Listening</span></label>
+    <label class="check-item" onclick="toggleCheck(this)"><input type="checkbox"><span class="ci-text">En Part B, sé que debo escribir la corrección cuando la respuesta es Falsa — no solo marcar F.</span><span class="ci-badge badge-l">Listening</span></label>
+    <label class="check-item" onclick="toggleCheck(this)"><input type="checkbox"><span class="ci-text">Practico leer las preguntas antes de escuchar el audio para anticipar la información.</span><span class="ci-badge badge-l">Listening</span></label>
+  </div>
+
+  <div class="checklist-section">
+    <h3>📖 Reading — antes del examen</h3>
+    <label class="check-item" onclick="toggleCheck(this)"><input type="checkbox"><span class="ci-text">Repaso el vocabulario de ocupaciones: receptionist, journalist, salesperson, teacher, nurse...</span><span class="ci-badge badge-r">Reading</span></label>
+    <label class="check-item" onclick="toggleCheck(this)"><input type="checkbox"><span class="ci-text">Repaso los verbos en presente simple (primera y tercera persona): speak/speaks, like/likes, don't/doesn't.</span><span class="ci-badge badge-r">Reading</span></label>
+    <label class="check-item" onclick="toggleCheck(this)"><input type="checkbox"><span class="ci-text">Practico responder preguntas de comprensión con oraciones completas (no solo palabras sueltas).</span><span class="ci-badge badge-r">Reading</span></label>
+    <label class="check-item" onclick="toggleCheck(this)"><input type="checkbox"><span class="ci-text">Sé cuántas ideas pide cada pregunta de Reading B y me aseguro de incluirlas todas.</span><span class="ci-badge badge-r">Reading</span></label>
+  </div>
+
+  <div class="checklist-section">
+    <h3>✍️ Writing — antes del examen</h3>
+    <label class="check-item" onclick="toggleCheck(this)"><input type="checkbox"><span class="ci-text">Repaso el vocabulario de rutinas diarias, actividades, comidas, lugares y adjetivos.</span><span class="ci-badge badge-w">Writing</span></label>
+    <label class="check-item" onclick="toggleCheck(this)"><input type="checkbox"><span class="ci-text">Practico escribir oraciones en presente simple con adverbios de frecuencia (always, usually, sometimes, never).</span><span class="ci-badge badge-w">Writing</span></label>
+    <label class="check-item" onclick="toggleCheck(this)"><input type="checkbox"><span class="ci-text">Practico el tab de Práctica de esta guía y reviso el feedback de Gemini.</span><span class="ci-badge badge-w">Writing</span></label>
+    <label class="check-item" onclick="toggleCheck(this)"><input type="checkbox"><span class="ci-text">Sé que debo escribir al menos 40 palabras con ideas originales — sin copiar del texto del examen.</span><span class="ci-badge badge-w">Writing</span></label>
+  </div>
+
+  <div class="checklist-section">
+    <h3>🎤 Speaking — antes del examen</h3>
+    <label class="check-item" onclick="toggleCheck(this)"><input type="checkbox"><span class="ci-text">Practico describir imágenes usando adjetivos, precios, singular/plural y colores en inglés.</span><span class="ci-badge badge-s">Speaking</span></label>
+    <label class="check-item" onclick="toggleCheck(this)"><input type="checkbox"><span class="ci-text">Repaso: "It is a ___" (singular) vs. "They are ___" (plural) — con el verbo correcto.</span><span class="ci-badge badge-s">Speaking</span></label>
+    <label class="check-item" onclick="toggleCheck(this)"><input type="checkbox"><span class="ci-text">Practico hacer preguntas sobre un perfil de persona: What is his/her name? How old is he/she?</span><span class="ci-badge badge-s">Speaking</span></label>
+    <label class="check-item" onclick="toggleCheck(this)"><input type="checkbox"><span class="ci-text">Practico responder preguntas con información de un perfil: "He is a chef." / "She lives in Lima."</span><span class="ci-badge badge-s">Speaking</span></label>
+  </div>
+
+  <div class="checklist-section">
+    <h3>📅 El día del examen</h3>
+    <label class="check-item" onclick="toggleCheck(this)"><input type="checkbox"><span class="ci-text">Llevo lápiz de pasta (negro o azul) y corrector si necesito.</span><span class="ci-badge">General</span></label>
+    <label class="check-item" onclick="toggleCheck(this)"><input type="checkbox"><span class="ci-text">No uso dispositivos electrónicos durante el examen escrito.</span><span class="ci-badge">General</span></label>
+  </div>
+</div>
+
+</div><!-- /content -->
+</div><!-- /container -->
+
+<script>
+// ── TABS ──
+function showTab(id, btn) {
+  document.querySelectorAll('.tab-panel').forEach(function(p) { p.classList.remove('active'); });
+  document.querySelectorAll('.nav-btn').forEach(function(b) { b.classList.remove('active'); });
+  document.getElementById('tab-' + id).classList.add('active');
+  if (btn) btn.classList.add('active');
+  var navTabs = document.getElementById('navTabs');
+  navTabs.classList.remove('written-active', 'oral-active');
+  if (btn && btn.classList.contains('group-written')) navTabs.classList.add('written-active');
+  if (btn && btn.classList.contains('group-oral'))    navTabs.classList.add('oral-active');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+// ── ACCORDION ──
+function toggleAcc(header) {
+  var body = header.nextElementSibling;
+  var isOpen = header.classList.contains('open');
+  header.closest('.tab-panel').querySelectorAll('.accordion-header').forEach(function(h) {
+    h.classList.remove('open');
+    h.nextElementSibling.classList.remove('open');
+  });
+  if (!isOpen) {
+    header.classList.add('open');
+    body.classList.add('open');
+  }
+}
+
+// ── CALCULADORA ──
+function clamp(v, mn, mx) { return Math.min(mx, Math.max(mn, parseFloat(v) || mn)); }
+function calcNota() {
+  var p = clamp(document.getElementById('calcPromedio').value, 1, 7);
+  var e = clamp(document.getElementById('calcEscrito').value,  1, 7);
+  var o = clamp(document.getElementById('calcOral').value,     1, 7);
+  var cp = p * 0.6, ce = e * 0.3, co = o * 0.1;
+  var nota = Math.min(7, Math.max(1, Math.round((cp + ce + co) * 10) / 10));
+  var fmt = function(n) { return n.toFixed(1).replace('.', ','); };
+  document.getElementById('calcResultNum').textContent = fmt(nota);
+  document.getElementById('bdProm').textContent  = fmt(p);
+  document.getElementById('bdEsc').textContent   = fmt(e);
+  document.getElementById('bdOral').textContent  = fmt(o);
+  document.getElementById('bdPromC').textContent = '\u00d7 0,6 = ' + fmt(cp);
+  document.getElementById('bdEscC').textContent  = '\u00d7 0,3 = ' + fmt(ce);
+  document.getElementById('bdOralC').textContent = '\u00d7 0,1 = ' + fmt(co);
+  var num = document.getElementById('calcResultNum');
+  var msg = '', color = '';
+  if      (nota >= 6.5) { msg = '\ud83c\udf1f \u00a1Excelente resultado!';           color = '#059669'; }
+  else if (nota >= 5.5) { msg = '\u2705 \u00a1Muy buen desempe\u00f1o!';            color = '#10b981'; }
+  else if (nota >= 4.0) { msg = '\ud83d\udc4d Aprobado \u2014 \u00a1bien hecho!';   color = '#f59e0b'; }
+  else if (nota >= 3.5) { msg = '\u26a0\ufe0f Cerca de aprobar \u2014 \u00a1sigue!'; color = '#f97316'; }
+  else                  { msg = '\ud83d\udd34 Por debajo del m\u00ednimo \u2014 \u00e1nimo.'; color = '#ef4444'; }
+  num.style.color = color;
+  document.getElementById('calcResultMsg').textContent = msg;
+}
+
+// ── CHECKLIST ──
+function toggleCheck(label) {
+  var cb = label.querySelector('input[type="checkbox"]');
+  cb.checked = !cb.checked;
+  label.classList.toggle('checked', cb.checked);
+  updateProgress();
+  saveChecklist();
+}
+function updateProgress() {
+  var total = document.querySelectorAll('.check-item').length;
+  var done  = document.querySelectorAll('.check-item.checked').length;
+  var pct   = Math.round((done / total) * 100);
+  document.getElementById('progressFill').style.width = pct + '%';
+  document.getElementById('progressLabel').textContent = done + ' / ' + total + ' completado';
+}
+function saveChecklist() {
+  var states = [];
+  document.querySelectorAll('.check-item input').forEach(function(cb) { states.push(cb.checked); });
+  try { localStorage.setItem('inu1101_checklist_v1', JSON.stringify(states)); } catch(e) {}
+}
+function loadChecklist() {
+  try {
+    var raw = localStorage.getItem('inu1101_checklist_v1');
+    if (!raw) return;
+    var parsed = JSON.parse(raw);
+    var items = document.querySelectorAll('.check-item');
+    parsed.forEach(function(checked, i) {
+      if (checked && items[i]) {
+        items[i].querySelector('input').checked = true;
+        items[i].classList.add('checked');
+      }
+    });
+    updateProgress();
+  } catch(e) {}
+}
+
+// ── PRÁCTICA ──
+function practiceWordCount() {
+  var txt = document.getElementById('practiceArea').value.trim();
+  var n = txt === '' ? 0 : txt.split(/\s+/).filter(function(w) { return w.length > 0; }).length;
+  var el  = document.getElementById('wCount');
+  var ta  = document.getElementById('practiceArea');
+  var btn = document.getElementById('evalBtn');
+  el.textContent = n + (n === 1 ? ' palabra' : ' palabras');
+  if (n >= 40)      { el.className = 'wok';  ta.className = 'wok'; }
+  else if (n >= 20) { el.className = 'wwarn'; ta.className = 'wwarn'; }
+  else              { el.className = '';      ta.className = ''; }
+  if (n >= 1) {
+    btn.disabled = false;
+    btn.style.opacity = '1';
+    btn.style.cursor  = 'pointer';
+  } else {
+    btn.disabled = true;
+    btn.style.opacity = '0.45';
+    btn.style.cursor  = 'not-allowed';
+  }
+}
+
+function ptoggleCheck(label) {
+  var cb = label.querySelector('input[type="checkbox"]');
+  cb.checked = !cb.checked;
+  label.classList.toggle('pchecked', cb.checked);
+}
+
+function buildGeminiPrompt() {
+  var studentText = document.getElementById('practiceArea').value.trim();
+  var wordCount   = studentText.split(/\s+/).filter(function(w) { return w.length > 0; }).length;
+
+  return 'Eres un profesor experto en ingl\u00e9s como lengua extranjera para nivel A1 (CEFR).\n'
+    + 'Un estudiante de nivel A1 ha escrito el siguiente texto en ingl\u00e9s.\n\n'
+    + '---\n'
+    + 'N\u00daMERO DE PALABRAS: ' + wordCount + '\n\n'
+    + 'TEXTO DEL ESTUDIANTE:\n'
+    + '"' + studentText + '"\n'
+    + '---\n\n'
+    + 'TAREA:\n'
+    + 'El estudiante deb\u00eda escribir sobre su compa\u00f1ero/a de clases respondiendo tres preguntas:\n'
+    + 'a) Nombre, edad y lugar donde vive el/la compa\u00f1ero/a.\n'
+    + 'b) Qu\u00e9 hace normalmente en las ma\u00f1anas (rutina matutina).\n'
+    + 'c) Qu\u00e9 hace despu\u00e9s de clases.\n\n'
+    + 'Estructuras gramaticales requeridas:\n'
+    + '- Simple present en tercera persona del singular (He/She + verbo+s)\n'
+    + '- Adverbios de frecuencia: always, usually, sometimes, never\n'
+    + '- Negaci\u00f3n: He/She doesn\'t + verbo base\n'
+    + '- M\u00ednimo 8 palabras del vocabulario estudiado en clases (rutinas, actividades, comidas, lugares, ocupaciones)\n'
+    + '- M\u00ednimo 40 palabras\n'
+    + '- Ideas originales \u2014 no copiar el estímulo\n\n'
+    + 'IMPORTANTE PARA LA EVALUACI\u00d3N:\n'
+    + 'Este es nivel A1, el nivel m\u00e1s b\u00e1sico de ingl\u00e9s. Los estudiantes hispanohablantes de A1 cometen errores t\u00edpicos como:\n'
+    + '- Olvidar la -s en tercera persona (he work en vez de he works)\n'
+    + '- Errores de spelling en palabras b\u00e1sicas\n'
+    + '- Omitir art\u00edculos (a/an/the)\n'
+    + '- Confundir his/her o he/she\n'
+    + 'Estos errores son esperados y no deben penalizarse excesivamente. Eval\u00faa con generosidad apropiada al nivel.\n\n'
+    + 'R\u00daBRICA OFICIAL:\n\n'
+    + '1. COHERENCIA Y EXTENSI\u00d3N (m\u00e1x. 4 pts)\n'
+    + '   Totalmente Logrado (4 pts): \u226540 palabras, \u22655 ideas completas y coherentes.\n'
+    + '   Logrado (3,2 pts): 30\u201339 palabras, \u22654 ideas completas.\n'
+    + '   Parcialmente Logrado (2,4 pts): 20\u201329 palabras, \u22653 ideas completas.\n'
+    + '   Insuficientemente Logrado (1,2 pts): 10\u201319 palabras, 2 ideas.\n'
+    + '   No Logrado (0 pts): menos de 10 palabras o sin coherencia.\n\n'
+    + '2. VOCABULARIO (m\u00e1x. 3 pts)\n'
+    + '   Totalmente Logrado (3 pts): \u22658 palabras del vocabulario del curso usadas correctamente.\n'
+    + '   Logrado (2,4 pts): 6\u20137 palabras.\n'
+    + '   Parcialmente Logrado (1,8 pts): \u22655 palabras.\n'
+    + '   Insuficientemente Logrado (0,9 pts): 3\u20134 palabras.\n'
+    + '   No Logrado (0 pts): menos de 3 palabras o uso incorrecto.\n\n'
+    + '3. GRAM\u00c1TICA (m\u00e1x. 3 pts)\n'
+    + '   Totalmente Logrado (3 pts): oraciones correctas en todos los casos, sin errores.\n'
+    + '   Logrado (2,4 pts): mayor\u00eda correcta, 2\u20133 errores sin afectar comprensión.\n'
+    + '   Parcialmente Logrado (1,8 pts): 4\u20135 errores que dificultan parcialmente.\n'
+    + '   Insuficientemente Logrado (0,9 pts): 6 errores que limitan la claridad.\n'
+    + '   No Logrado (0 pts): \u22657 errores que impiden la comprensi\u00f3n.\n\n'
+    + '4. ORTOGRAF\u00cdA (m\u00e1x. 2 pts)\n'
+    + '   Totalmente Logrado (2 pts): 1\u20132 errores sin afectar el mensaje.\n'
+    + '   Logrado (1,6 pts): 3\u20134 errores sin afectar el mensaje en general.\n'
+    + '   Parcialmente Logrado (1,2 pts): 5\u20136 errores que afectan parcialmente.\n'
+    + '   Insuficientemente Logrado (0,6 pts): 7\u20139 errores que afectan la idea principal.\n'
+    + '   No Logrado (0 pts): m\u00e1s de 10 errores.\n\n'
+    + 'POR FAVOR ENTREGA (todo en espa\u00f1ol, excepto ejemplos en ingl\u00e9s):\n\n'
+    + '\u26a0\ufe0f ADVERTENCIA DE AUTENTICIDAD (primero, siempre):\n'
+    + 'Analiza se\u00f1ales de uso de IA o traductor en un texto A1: vocabulario avanzado inesperado para el nivel, ausencia total de errores t\u00edpicos de A1, fluidez inusual, estructuras complejas, conectores avanzados.\n'
+    + '\ud83d\udea8 si detectas se\u00f1ales claras / \u2705 si parece aut\u00e9ntico + justificaci\u00f3n breve.\n\n'
+    + '1. \u2705 RETROALIMENTACI\u00d3N GENERAL (2\u20133 oraciones motivadoras pero honestas)\n'
+    + '2. \ud83d\udccb EVALUACI\u00d3N POR CRITERIO con puntaje y justificaci\u00f3n breve para cada uno de los 4 criterios\n'
+    + '3. \u274c ERRORES ESPEC\u00cdFICOS (m\u00e1ximo 4, priorizando los m\u00e1s importantes):\n'
+    + '   Error: [fragmento incorrecto] \u2192 Corrección: [forma correcta] \u2014 Explicaci\u00f3n: [breve en espa\u00f1ol]\n'
+    + '4. \u2728 SUGERENCIAS DE MEJORA (2\u20133 concretas y aplicables al nivel A1)\n'
+    + '5. \ud83d\udcac FRASE DE CIERRE motivadora adaptada al nivel inicial';
+}
+
+function fallbackCopy(text) {
+  var ta = document.createElement('textarea');
+  ta.value = text;
+  ta.style.position = 'fixed';
+  ta.style.opacity = '0';
+  document.body.appendChild(ta);
+  ta.focus();
+  ta.select();
+  try { document.execCommand('copy'); } catch(e) {}
+  document.body.removeChild(ta);
+}
+
+function copiarParaGemini() {
+  var geminiPrompt = buildGeminiPrompt();
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(geminiPrompt).catch(function() { fallbackCopy(geminiPrompt); });
+  } else {
+    fallbackCopy(geminiPrompt);
+  }
+  mostrarModal();
+}
+
+function mostrarModal() {
+  document.getElementById('geminiModal').style.display = 'flex';
+}
+
+function cerrarModal() {
+  document.getElementById('geminiModal').style.display = 'none';
+}
+
+function irAGemini() {
+  cerrarModal();
+  window.open('https://gemini.google.com', '_blank');
+}
+
+// ── INIT ──
+calcNota();
+loadChecklist();
+updateProgress();
+</script>
+</body>
+</html>
