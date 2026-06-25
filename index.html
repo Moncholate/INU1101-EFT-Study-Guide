@@ -1037,14 +1037,14 @@ body {
           </div>
         </div>
         <div class="img-card">
-          <div class="img-card-header">1. Singular / Plural</div>
+          <div class="img-card-header">3. Singular / Plural</div>
           <div class="img-card-body">
             Decide si hay uno o varios objetos y usa el verbo correcto.
             <div class="eg">→ "<strong>They are</strong> pens." / "<strong>It is</strong> a pen." / "<strong>It's</strong> a key."</div>
           </div>
         </div>
         <div class="img-card">
-          <div class="img-card-header">1. Color</div>
+          <div class="img-card-header">4. Color</div>
           <div class="img-card-body">
             Nombra el color del objeto.
             <div class="eg">→ "It's a <strong>black</strong> car." / "The mug is <strong>green</strong>."</div>
@@ -1412,7 +1412,20 @@ function buildGeminiPrompt() {
     + '3. \u274c ERRORES ESPEC\u00cdFICOS (m\u00e1ximo 4, priorizando los m\u00e1s importantes):\n'
     + '   Error: [fragmento incorrecto] \u2192 Corrección: [forma correcta] \u2014 Explicaci\u00f3n: [breve en espa\u00f1ol]\n'
     + '4. \u2728 SUGERENCIAS DE MEJORA (2\u20133 concretas y aplicables al nivel A1)\n'
-    + '5. \ud83d\udcac FRASE DE CIERRE motivadora adaptada al nivel inicial';
+    + '5. \ud83d\udcac FRASE DE CIERRE motivadora adaptada al nivel inicial\n\n'
+    + '6. \ud83d\udcca RESUMEN DE PUNTAJE (obligatorio, al final, en formato tabla):\n'
+    + '| Criterio | Puntaje obtenido | M\u00e1ximo |\n'
+    + '|---|---|---|\n'
+    + '| Coherencia y Extensi\u00f3n | X pts | 4 pts |\n'
+    + '| Vocabulario | X pts | 3 pts |\n'
+    + '| Gram\u00e1tica | X pts | 3 pts |\n'
+    + '| Ortograf\u00eda | X pts | 2 pts |\n'
+    + '| **TOTAL** | **X pts** | **12 pts** |\n\n'
+    + 'Luego del total en puntos, indica la nota equivalente en escala chilena (1,0 a 7,0) usando la f\u00f3rmula de doble tramo donde 60% = nota 4,0:\n'
+    + '- Si puntaje \u2264 7,2 (60% de 12): Nota = 1 + (puntaje / 7,2) \u00d7 3\n'
+    + '- Si puntaje > 7,2: Nota = 4 + ((puntaje - 7,2) / 4,8) \u00d7 3\n'
+    + 'Presenta el resultado as\u00ed: \ud83c\udfc5 Nota estimada Writing: X,X / 7,0\n'
+    + 'Acompa\u00f1a la nota con una l\u00ednea breve que explique qu\u00e9 significa (ej. "Aprobado con buen desempe\u00f1o" / "Bajo el m\u00ednimo de aprobaci\u00f3n — foco en extensi\u00f3n y vocabulario").';
 }
 
 function fallbackCopy(text) {
